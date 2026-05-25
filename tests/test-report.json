@@ -1,0 +1,325 @@
+{
+  "timestamp": "2026-05-15T11:44:29.043Z",
+  "durationSeconds": "0.53",
+  "overall": {
+    "total": 9,
+    "passed": 9,
+    "passRate": "100.0"
+  },
+  "suites": [
+    {
+      "suite": "物理模型测试",
+      "passed": 3,
+      "total": 3,
+      "passRate": "100.0",
+      "results": [
+        {
+          "testName": "凝结阈值测试",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.517Z",
+          "message": "凝结速率随湿度增加正确变化",
+          "data": {
+            "humidityResults": {
+              "30": 7,
+              "50": 13,
+              "70": 16,
+              "90": 21,
+              "100": 29
+            },
+            "dewPointObserved": true,
+            "correlation": "正相关"
+          }
+        },
+        {
+          "testName": "表面粗糙度与接触角测试",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.518Z",
+          "message": "粗糙度正确影响接触角和凝结速率",
+          "data": {
+            "contactAngles": {
+              "0": 90,
+              "25": 100,
+              "50": 110,
+              "75": 120,
+              "100": 130
+            },
+            "increasesWithRoughness": true,
+            "condensationRateEffect": true
+          }
+        },
+        {
+          "testName": "液滴合并物理测试",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.520Z",
+          "message": "所有合并案例都符合体积守恒和表面积减小原理",
+          "data": {
+            "results": [
+              {
+                "testName": "等半径液滴",
+                "radii": [
+                  5,
+                  5
+                ],
+                "volumeConserved": true,
+                "surfaceAreaRatio": 0.7937005259840996,
+                "radiusCorrect": true,
+                "passed": true
+              },
+              {
+                "testName": "不等半径液滴",
+                "radii": [
+                  3,
+                  6
+                ],
+                "volumeConserved": true,
+                "surfaceAreaRatio": 0.8653497421844448,
+                "radiusCorrect": true,
+                "passed": true
+              },
+              {
+                "testName": "大小差异大的液滴",
+                "radii": [
+                  2,
+                  8
+                ],
+                "volumeConserved": true,
+                "surfaceAreaRatio": 0.9509550368106797,
+                "radiusCorrect": true,
+                "passed": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "suite": "后端存储测试",
+      "passed": 6,
+      "total": 6,
+      "passRate": "100.0",
+      "results": [
+        {
+          "testName": "服务器连接测试",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.553Z",
+          "message": "成功连接到 http://localhost:3001",
+          "data": {
+            "statusCode": 200
+          }
+        },
+        {
+          "testName": "模拟快照保存",
+          "passed": 4,
+          "timestamp": "2026-05-15T11:44:28.983Z",
+          "message": "模拟快照成功保存到数据库",
+          "data": {
+            "statusCode": 200,
+            "simulationId": 4,
+            "dropletCount": 15
+          }
+        },
+        {
+          "testName": "几何精度验证",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.986Z",
+          "message": "所有几何数据和参数存储精度符合要求",
+          "data": {
+            "dropletCountMatch": true,
+            "geometricPrecision": true,
+            "paramsMatch": true,
+            "precisionEpsilon": 0.001
+          }
+        },
+        {
+          "testName": "模拟列表查询",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.988Z",
+          "message": "成功获取模拟列表",
+          "data": {
+            "count": 1,
+            "statusCode": 200
+          }
+        },
+        {
+          "testName": "数据库字段完整性",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:28.990Z",
+          "message": "所有几何字段完整",
+          "data": {
+            "columns": [
+              "id",
+              "simulation_id",
+              "x",
+              "y",
+              "radius",
+              "volume",
+              "velocity_x",
+              "velocity_y"
+            ],
+            "missingColumns": [],
+            "totalDropletsInDb": 16
+          }
+        },
+        {
+          "testName": "测试数据清理",
+          "passed": true,
+          "timestamp": "2026-05-15T11:44:29.042Z",
+          "message": "所有测试数据已清理",
+          "data": {
+            "deletedCount": 1
+          }
+        }
+      ]
+    }
+  ],
+  "allTestDetails": [
+    {
+      "testName": "凝结阈值测试",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.517Z",
+      "message": "凝结速率随湿度增加正确变化",
+      "data": {
+        "humidityResults": {
+          "30": 7,
+          "50": 13,
+          "70": 16,
+          "90": 21,
+          "100": 29
+        },
+        "dewPointObserved": true,
+        "correlation": "正相关"
+      }
+    },
+    {
+      "testName": "表面粗糙度与接触角测试",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.518Z",
+      "message": "粗糙度正确影响接触角和凝结速率",
+      "data": {
+        "contactAngles": {
+          "0": 90,
+          "25": 100,
+          "50": 110,
+          "75": 120,
+          "100": 130
+        },
+        "increasesWithRoughness": true,
+        "condensationRateEffect": true
+      }
+    },
+    {
+      "testName": "液滴合并物理测试",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.520Z",
+      "message": "所有合并案例都符合体积守恒和表面积减小原理",
+      "data": {
+        "results": [
+          {
+            "testName": "等半径液滴",
+            "radii": [
+              5,
+              5
+            ],
+            "volumeConserved": true,
+            "surfaceAreaRatio": 0.7937005259840996,
+            "radiusCorrect": true,
+            "passed": true
+          },
+          {
+            "testName": "不等半径液滴",
+            "radii": [
+              3,
+              6
+            ],
+            "volumeConserved": true,
+            "surfaceAreaRatio": 0.8653497421844448,
+            "radiusCorrect": true,
+            "passed": true
+          },
+          {
+            "testName": "大小差异大的液滴",
+            "radii": [
+              2,
+              8
+            ],
+            "volumeConserved": true,
+            "surfaceAreaRatio": 0.9509550368106797,
+            "radiusCorrect": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "testName": "服务器连接测试",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.553Z",
+      "message": "成功连接到 http://localhost:3001",
+      "data": {
+        "statusCode": 200
+      }
+    },
+    {
+      "testName": "模拟快照保存",
+      "passed": 4,
+      "timestamp": "2026-05-15T11:44:28.983Z",
+      "message": "模拟快照成功保存到数据库",
+      "data": {
+        "statusCode": 200,
+        "simulationId": 4,
+        "dropletCount": 15
+      }
+    },
+    {
+      "testName": "几何精度验证",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.986Z",
+      "message": "所有几何数据和参数存储精度符合要求",
+      "data": {
+        "dropletCountMatch": true,
+        "geometricPrecision": true,
+        "paramsMatch": true,
+        "precisionEpsilon": 0.001
+      }
+    },
+    {
+      "testName": "模拟列表查询",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.988Z",
+      "message": "成功获取模拟列表",
+      "data": {
+        "count": 1,
+        "statusCode": 200
+      }
+    },
+    {
+      "testName": "数据库字段完整性",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:28.990Z",
+      "message": "所有几何字段完整",
+      "data": {
+        "columns": [
+          "id",
+          "simulation_id",
+          "x",
+          "y",
+          "radius",
+          "volume",
+          "velocity_x",
+          "velocity_y"
+        ],
+        "missingColumns": [],
+        "totalDropletsInDb": 16
+      }
+    },
+    {
+      "testName": "测试数据清理",
+      "passed": true,
+      "timestamp": "2026-05-15T11:44:29.042Z",
+      "message": "所有测试数据已清理",
+      "data": {
+        "deletedCount": 1
+      }
+    }
+  ]
+}
